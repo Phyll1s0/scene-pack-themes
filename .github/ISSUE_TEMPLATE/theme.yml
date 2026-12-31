@@ -1,0 +1,39 @@
+name: 分享主题
+description: 提交一套可以用景匣打开的作品
+title: "[投稿] "
+body:
+  - type: markdown
+    attributes:
+      value: 投稿内容会公开。请先移除私人信息，不要上传整个主题库或系统备份。
+  - type: input
+    id: title
+    attributes:
+      label: 主题名和作者署名
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: 作品介绍
+      description: 写下哪些组件会改变、哪一版景匣测试过、是否含锁屏或解锁视频。可以把预览图拖到这里。
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: .scenepack 下载链接
+      description: 建议使用你自己 GitHub Release 里的文件。还没准备好可以先留空。
+  - type: textarea
+    id: credit
+    attributes:
+      label: 素材来源与使用范围
+      description: 请写明插画、录屏和其他素材的来源、是否使用 AI 以及使用许可。
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 公开分享
+      options:
+        - label: 我已检查隐私信息，有权分享所提交的内容，并同意主题馆按以上条件展示和分发。
+          required: true

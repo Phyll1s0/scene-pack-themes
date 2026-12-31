@@ -1,0 +1,17 @@
+name: 主题反馈
+description: 报告下载、使用、署名或下架问题
+title: "[反馈] "
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: 主题名或页面地址
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 需要核实或修正的内容
+      description: 反馈会公开。请勿提交私人证件、账号、地址或未经处理的系统日志。
+    validations:
+      required: true

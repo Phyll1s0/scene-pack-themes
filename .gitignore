@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.scenepack
+*.zip
+*.mov
+*.log
+*.env
+.env
+*.key
+/auth/
+/private/
+/build/
+/downloads/
+/node_modules/
