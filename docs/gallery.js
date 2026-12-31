@@ -175,7 +175,7 @@ function preview() {
       error.hidden=true;
       const detail = data.labels[mode] + ' · ' + data.time[phase];
       if(moving) {
-        const src = '../videos/'+data.slug+'-'+mode+'.mp4';
+        const src = '../videos/'+(data.videoSource || data.slug)+'-'+mode+'.mp4';
         if(video.getAttribute('src')!==src || video.error) {
           video.src=src;
           video.preload='metadata';

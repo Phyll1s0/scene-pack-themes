@@ -63,13 +63,14 @@
       "collection": "原神",
       "author": "Phyll1s0",
       "summary": "千帆回到璃月港，最后一抹夕阳落在木栈道上。",
-      "description": "试试点亮栈桥上的灯笼，打开地图找码头和宝箱。这套主题不带视频，想留住自己的锁屏和开门，可以从这里开始。",
+      "description": "点栈桥的灯笼打开应用，在地图上找码头和宝箱。完整版沿用枫丹里作者亲录的白昼石桥和开门。想保留本机的视频，可以选下方的无视频原版。",
       "alt": "红帆船驶入璃月港，旅行者站在灯笼下的栈道上。",
-      "keywords": "genshin liyue 海港 红帆 荧 派蒙 旅行者 灯笼 暖色 秋天",
+      "keywords": "genshin liyue 海港 红帆 荧 派蒙 旅行者 灯笼 暖色 秋天 天空岛 白昼 石桥 开门 锁屏 解锁 原版 不含视频",
       "tags": [
         "四时段",
         "海港地图",
-        "不含视频"
+        "石桥锁屏",
+        "解锁开门"
       ],
       "cover": "images/liyue/card.webp",
       "phase": "dusk",
@@ -84,27 +85,49 @@
         "menu",
         "inventory",
         "wheel",
-        "atlas"
+        "atlas",
+        "lock",
+        "unlock"
       ],
       "featured": true,
       "license": "非官方同人作品。游戏角色与画面版权归米哈游及相关权利人所有。仅供个人使用，禁止商用。",
       "download": {
-        "file": "Liyue.scenepack",
-        "bytes": 25218807,
-        "sha256": "c8f54dc2874fc40866af7306e124a812b7e499744c61caa497357950c8c8986f",
+        "file": "Liyue-Full.scenepack",
+        "bytes": 63280620,
+        "sha256": "e741cb11d5cb08f6a4584e7fbe33aad4da35c2cb67c5ed91866a8636e54b5f08",
         "format": "scene.pack/4",
-        "version": "1.9.0",
+        "version": "1.9.1",
         "components": [
           "apps",
           "bars",
           "desktop",
+          "entry",
           "finder",
+          "lock",
           "terminal"
         ],
-        "name": "璃月 · 千帆归港",
-        "url": "https://github.com/Phyll1s0/scene-pack-themes/releases/download/collection-01/Liyue.scenepack"
+        "name": "璃月 · 千帆归港（完整版）",
+        "url": "https://github.com/Phyll1s0/scene-pack-themes/releases/download/liyue-1.9.1/Liyue-Full.scenepack"
       },
-      "alternatives": []
+      "alternatives": [
+        {
+          "file": "Liyue.scenepack",
+          "bytes": 25218807,
+          "sha256": "c8f54dc2874fc40866af7306e124a812b7e499744c61caa497357950c8c8986f",
+          "format": "scene.pack/4",
+          "version": "1.9.0",
+          "components": [
+            "apps",
+            "bars",
+            "desktop",
+            "finder",
+            "terminal"
+          ],
+          "name": "璃月 · 千帆归港",
+          "url": "https://github.com/Phyll1s0/scene-pack-themes/releases/download/collection-01/Liyue.scenepack"
+        }
+      ],
+      "videoSource": "fontaine"
     },
     {
       "id": "roscaelifer",

@@ -37,6 +37,8 @@ const loaded=async(p,css)=>p.waitForFunction(selector=>{
    page.on('response',r=>{urls.set(r.url(),r.status());if(r.status()>=400)fail.push(r.status()+' '+r.url())});
    await page.goto(asURL());
    await loaded(page,'.slide:not([hidden]) .panorama');
+   await loaded(page,'.brand img');
+   assert.equal(await page.locator('.brand img').evaluate(img=>img.naturalWidth),128);
    assert.equal(await page.locator('[data-theme]:visible').count(),catalog.length);
    await page.keyboard.press('/');
    assert(await page.locator('#query').evaluate(i=>i===document.activeElement));
@@ -90,7 +92,7 @@ const loaded=async(p,css)=>p.waitForFunction(selector=>{
      await loaded(page,'.screen');
      assert.equal(await page.locator('h1').innerText(),t.title);
      assert.equal(await page.locator('.download').getAttribute('href'),t.download.url);
-     assert.equal(await page.locator('.alt-download').count(),t.alternatives.length);
+     assert.deepEqual(await page.locator('.alt-download').evaluateAll(links=>links.map(a=>a.href)),t.alternatives.map(a=>a.url));
      await page.locator('summary').click();
      assert.deepEqual(await page.locator('code').allTextContents(),[t.download,...t.alternatives].map(p=>p.sha256));
      for (const width of quick?[390,1366]:[320,390,560,768,921,1024,1366,1920]){
@@ -102,6 +104,8 @@ const loaded=async(p,css)=>p.waitForFunction(selector=>{
        await btn.click();
        if(view==='unlock'||view==='lock'){
          await page.waitForFunction(()=>{const v=document.querySelector('video'); return v.readyState>=2 && v.videoWidth>0 && v.currentTime>0},{},{timeout:18000});
+         const source=(t.videoSource||t.id)+'-'+view+'.mp4';
+         assert.equal(await page.locator('video').evaluate(v=>v.currentSrc),asURL('videos/'+source));
          assert(await page.locator('video').evaluate(v=>v.muted));
          assert.equal(await page.locator('video').evaluate(v=>v.loop),view==='lock');
          video++;

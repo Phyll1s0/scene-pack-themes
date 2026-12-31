@@ -27,7 +27,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,.search:focus-within 
 }
 .mast { height:84px; justify-content:space-between }
 .brand { gap:10px; letter-spacing:.04em; font-weight:780; font-size:22px; white-space:nowrap }
-.brand img { width:35px; height:35px }
+.brand img { width:43px; height:43px; margin-inline:-4px }
 .brand span { font-size:16px; font-weight:570; color:#566273; letter-spacing:.07em; padding-left:15px; border-left:1px solid #cbd1db; line-height:20px; margin-left:5px }
 .mast nav { gap:31px; font-size:14px; font-weight:550 }
 .mast nav a:not(.button) { gap:8px; min-height:44px; transition:color .18s }
@@ -283,7 +283,7 @@ body:has(#lightbox[open]) { overflow:hidden }
  .wrap {width:calc(100% - 32px)}
  .mast {height:66px}
  .brand {font-size:19px; gap:7px}
- .brand img {width:28px;height:28px}
+ .brand img {width:34px;height:34px;margin-inline:-3px}
  .brand span {font-size:14px; letter-spacing:.04em; padding-left:8px; margin-left:1px; line-height:16px}
  .mast nav {gap:13px;font-size:13px}
  .mast nav .submit {font-size:13px; padding:0 13px; min-height:34px}

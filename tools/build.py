@@ -1,6 +1,7 @@
 """Build a static, path-agnostic Pages site with direct links and optional JS."""
 import argparse
 from html import escape as e
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -26,8 +27,21 @@ def pretty(pack):
 def safe_json(data):
     return json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
 
+def revision(asset):
+    return sha256((WEB / asset).read_bytes()).hexdigest()[:10]
+
+
+def alternative_name(main, alternate):
+    absent=set(main['components']) - set(alternate['components'])
+    return {frozenset({'lock','entry'}):'下载原版（无视频）',
+            frozenset({'lock'}):'下载不含锁屏版'}.get(frozenset(absent),'下载其他版本')
+
+
 def check(themes):
     ids=set()
+    known = {t['id']:t for t in themes}
+    for asset in ('logo.svg', 'harbor.png', 'harbor-32.png'):
+        assert (WEB / asset).is_file(), asset
     for t in themes:
         slug=t['id']
         assert re.fullmatch('[a-z][a-z0-9-]{0,40}',slug) and slug not in ids and slug not in {'images','guide','videos','tools'},slug
@@ -49,9 +63,12 @@ def check(themes):
                         assert 0<=x<x+w<=1441 and 0<=y<y+h<=811
         for mode in ('google','finder'):
             if mode in t['previews']:assert (folder/f'{mode}.webp').is_file()
+        source=t.get('videoSource',slug)
+        assert source in known and known[source].get('videoSource',source)==source,source
         for mode,component in [('lock','lock'),('unlock','entry')]:
             assert (mode in t['previews'])==(component in t['download']['components'])
-            if mode in t['previews']:assert (WEB/f'videos/{slug}-{mode}.mp4').is_file()
+            if mode in t['previews']:
+                assert mode in known[source]['previews'] and (WEB/f'videos/{source}-{mode}.mp4').is_file()
         for p in [t['download'],*t['alternatives']]:
             assert re.fullmatch(r'[A-Za-z0-9_-]+\.scenepack',p['file'])
             assert re.fullmatch(re.escape(REPO)+r'/releases/download/[a-zA-Z0-9._-]+/'+re.escape(p['file']),p['url'])
@@ -76,14 +93,15 @@ def shell(title,description,body,home=False,picture='images/fontaine/day.webp',b
 <meta property="og:description" content="{e(description)}">
 <meta property="og:image" content="https://phyll1s0.github.io/scene-pack-themes/{e(picture)}">
 <title>{e(title)}</title>
-<link rel="icon" type="image/svg+xml" href="{p}logo.svg">
-<link rel="stylesheet" href="{p}site.css">
-<script defer src="{p}gallery.js"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="{p}harbor-32.png">
+<link rel="icon" type="image/svg+xml" href="{p}logo.svg?v={revision('logo.svg')}">
+<link rel="stylesheet" href="{p}site.css?v={revision('site.css')}">
+<script defer src="{p}gallery.js?v={revision('gallery.js')}"></script>
 </head>
 <body class="{bodyclass}">
 <a class="skip" href="#content">跳到正文</a>
 <header class="wrap mast">
- <a class="brand" href="{p}" aria-label="景匣主题馆首页"><img src="{p}logo.svg" width="37" height="37" alt="">景匣<span>主题馆</span></a>
+ <a class="brand" href="{p}" aria-label="景匣主题馆首页"><img src="{p}harbor.png" width="43" height="43" alt="">景匣<span>主题馆</span></a>
  <nav aria-label="主导航">
   <a href="{p}guide/" class="guide-link">{I("book")}使用指南</a>
   <a href="{REPO}" class="source" aria-label="主题馆 GitHub 仓库">{I("github")}<span>GitHub</span></a>
@@ -182,12 +200,12 @@ def detail(t, all_themes):
     labels = SURFACES.copy()
     if key in ('roscaelifer','starport'):
         labels.update(menu='频道菜单',inventory='应用仓库')
-    if key=='fontaine':labels.update(unlock='解锁开门',lock='石桥锁屏')
+    if t.get('videoSource',key)=='fontaine':labels.update(unlock='解锁开门',lock='石桥锁屏')
     if key=='roscaelifer':labels['lock']='列车锁屏'
     selector=''.join(f'<button data-view="{v}" aria-pressed="{str(v==views[0]).lower()}">{I("play") if v in ("lock","unlock") else ""}{labels[v]}</button>' for v in views)
     files=[pkg,*t['alternatives']]
     footnotes=''.join(f'<div class="digest"><span>{p["file"]} · {pretty(p)}</span><code>{p["sha256"]}</code><button data-copy="{p["sha256"]}" type="button">{I("copy")}复制 SHA-256</button></div>' for p in files)
-    alternatives=''.join(f'<a class="alt-download" href="{a["url"]}" download>下载不含锁屏版 · {pretty(a)} {I("download")}</a>' for a in t['alternatives'])
+    alternatives=''.join(f'<a class="alt-download" href="{a["url"]}" download>{alternative_name(pkg,a)} · {pretty(a)} {I("download")}</a>' for a in t['alternatives'])
     stats=''.join(f'<li>{I("check")}{label}</li>' for role,label in ROLES.items() if role in pkg["components"])
     img=f'../images/{key}/{first}.webp'
     i=all_themes.index(t)
@@ -195,7 +213,7 @@ def detail(t, all_themes):
     hint='点画面试试菜单和地图。应用仅作示例。' if maps else '切到夜晚，看看桌面和访达的变化。'
     tip='<a class="lock-guide" href="../guide/#lock">首次启用动态锁屏</a>' if 'lock' in views else ''
     note=t['license'] if t['license']!='MIT' else '这套主题采用 MIT 许可。'
-    data={'slug':key,'phase':phase,'phases':t['phases'],'modes':views,'controls':maps,
+    data={'slug':key,'videoSource':t.get('videoSource',key),'phase':phase,'phases':t['phases'],'modes':views,'controls':maps,
           'labels':labels,'time':PHASES,'caption':hint,
           'prev':all_themes[i-1]['id'],'next':others[0]['id']}
     return shell(t['title']+' · 景匣主题馆',t['summary'],f'''
@@ -205,7 +223,7 @@ def detail(t, all_themes):
  <div class="actions">
   {favorite(t)}
   <button class="circle share" aria-label="复制本页链接" title="复制本页链接" data-share>{I('link')}</button>
-  <a class="button dark download" href="{pkg['url']}" download>{I('download')}下载主题 <span>{pretty(pkg)}</span></a>
+  <a class="button dark download" href="{pkg['url']}" download>{I('download')}{"下载完整版" if t["alternatives"] else "下载主题"} <span>{pretty(pkg)}</span></a>
  </div>
 </div>
 <div class="showcase">
@@ -262,9 +280,10 @@ def guide():
  <a class="guide-image" href="../fontaine/"><img src="../images/fontaine/day-menu.webp" alt="枫丹的主菜单和水道背景" width="1440" height="810"></a>
  <p>收藏会保存在当前浏览器里。清理浏览器数据会移除这份收藏，已经下载的主题包不受影响。</p></section>
  <section><h2>03　打开下载的文件</h2>
- <p>点「下载主题」会从 GitHub Releases 下载单个 <code>.scenepack</code> 文件。无需解压。双击文件或将它拖进景匣，在预览里确认哪些项目要改变，点「一键启用」。只想以后再用就点「只收藏」。</p>
+ <p>点「下载主题」或「下载完整版」，从 GitHub Releases 下载单个 <code>.scenepack</code> 文件。无需解压。双击文件或将它拖进景匣，在预览里确认哪些项目要改变，点「一键启用」。只想以后再用就点「只收藏」。</p>
  <p>不想换锁屏或开门时，在导入前取消对应勾选。文件外观需要自己指定目标，Chrome 等应用第一次连接可能需要单独确认。应用配色只对已接入的软件生效。</p></section>
  <section id="lock"><h2>第一次启用动态锁屏</h2>
+ <p>以<a class="guide-link" href="../liyue/">璃月</a>为例，完整版带石桥锁屏和开门动画，原版两段都不带。两个版本的港口桌面都能按时间换景。想保留自己的片段，可以在预览时取消勾选。</p>
  <p>在 macOS 27 上，景匣会同时更新当前账户的系统墙纸。原本的空闲计时和系统验证会保留。如果预览提示系统尚未载入墙纸，先打开一次「系统设置 → 墙纸」，等系统画面出现后再回到景匣打开主题包。</p>
  <p>可以先取消「动态锁屏」再启用其他项目。其他系统版本请以导入预览给出的支持情况为准。<a class="guide-link" href="../fontaine/?view=lock">看石桥锁屏预览 {I('arrow')}</a></p></section>
  <section><h2>04　切换和恢复</h2>
