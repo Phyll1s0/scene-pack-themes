@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "themes": [
+    {
+      "id": "fontaine",
+      "title": "枫丹 · 水道漫游",
+      "collection": "原神",
+      "author": "Phyll1s0",
+      "summary": "从水道边出发，跟着荧和派蒙穿过蓝金色的枫丹。",
+      "description": "点派蒙打开主菜单，点左上角看水道地图。切到夜晚，再看看远处的瀑布和独立绘制的 Google 水宫夜景。 锁屏播放作者录制的石桥，验证通过后再播开门。",
+      "alt": "沿着枫丹的运河，荧和派蒙望向拱桥与瀑布。",
+      "keywords": "genshin fontaine 水宫 派蒙 荧 旅行者 蓝色 拱桥 新标签页 Google 开门 天空岛 石桥",
+      "tags": [
+        "四时段",
+        "石桥锁屏",
+        "解锁开门"
+      ],
+      "cover": "images/fontaine/card.webp",
+      "phase": "day",
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "previews": [
+        "scene",
+        "menu",
+        "inventory",
+        "wheel",
+        "atlas",
+        "google",
+        "lock",
+        "unlock"
+      ],
+      "featured": true,
+      "license": "非官方同人作品。游戏角色与画面版权归米哈游及相关权利人所有。仅供个人使用，禁止商用。",
+      "download": {
+        "file": "Fontaine.scenepack",
+        "bytes": 66531978,
+        "sha256": "10223370057274a7cd1b0f32413adbc8a748353c376693bad12ebcc38b450b35",
+        "format": "scene.pack/4",
+        "version": "1.8.5",
+        "components": [
+          "apps",
+          "bars",
+          "chrome",
+          "desktop",
+          "entry",
+          "finder",
+          "items",
+          "lock",
+          "terminal"
+        ],
+        "name": "枫丹 · 水道漫游",
+        "url": "https://github.com/Phyll1s0/scene-pack-themes/releases/download/collection-01/Fontaine.scenepack"
+      },
+      "alternatives": []
+    },
+    {
+      "id": "liyue",
+      "title": "璃月 · 千帆归港",
+      "collection": "原神",
+      "author": "Phyll1s0",
+      "summary": "千帆回到璃月港，最后一抹夕阳落在木栈道上。",
+      "description": "试试点亮栈桥上的灯笼，打开地图找码头和宝箱。这套主题不带视频，想留住自己的锁屏和开门，可以从这里开始。",
+      "alt": "红帆船驶入璃月港，旅行者站在灯笼下的栈道上。",
+      "keywords": "genshin liyue 海港 红帆 荧 派蒙 旅行者 灯笼 暖色 秋天",
+      "tags": [
+        "四时段",
+        "海港地图",
+        "不含视频"
+      ],
+      "cover": "images/liyue/card.webp",
+      "phase": "dusk",
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "previews": [
+        "scene",
+        "menu",
+        "inventory",
+        "wheel",
+        "atlas"
+      ],
+      "featured": true,
+      "license": "非官方同人作品。游戏角色与画面版权归米哈游及相关权利人所有。仅供个人使用，禁止商用。",
+      "download": {
+        "file": "Liyue.scenepack",
+        "bytes": 25218807,
+        "sha256": "c8f54dc2874fc40866af7306e124a812b7e499744c61caa497357950c8c8986f",
+        "format": "scene.pack/4",
+        "version": "1.9.0",
+        "components": [
+          "apps",
+          "bars",
+          "desktop",
+          "finder",
+          "terminal"
+        ],
+        "name": "璃月 · 千帆归港",
+        "url": "https://github.com/Phyll1s0/scene-pack-themes/releases/download/collection-01/Liyue.scenepack"
+      },
+      "alternatives": []
+    },
+    {
+      "id": "roscaelifer",
+      "title": "天之算枢 · 罗斯凯利法",
+      "collection": "绝区零",
+      "author": "Phyll1s0",
+      "summary": "拨到 07 频道，看一班红色列车从城际夜空驶过。",
+      "description": "按 Esc 调出频道菜单，按 B 打开应用仓库。完整版带 15 秒原创列车锁屏。想保留当前锁屏，选下方的不含锁屏版。",
+      "alt": "罗斯凯利法车站的钟楼和红色空中列车。",
+      "keywords": "zzz zenless zone zero roscaelifer 罗斯卡利法 天之算数 列车 07频道 暮色快车 赛博",
+      "tags": [
+        "四时段",
+        "频道切入",
+        "列车锁屏"
+      ],
+      "cover": "images/roscaelifer/card.webp",
+      "phase": "night",
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "previews": [
+        "scene",
+        "menu",
+        "inventory",
+        "wheel",
+        "atlas",
+        "lock"
+      ],
+      "featured": true,
+      "license": "非官方同人作品。游戏角色与画面版权归米哈游及相关权利人所有。仅供个人使用，禁止商用。",
+      "download": {
+        "file": "Roscaelifer.scenepack",
+        "bytes": 46420660,
+        "sha256": "50ce98478c6c3e53f79319c8f39ef85760c6a999a3b52b581c7c3602f2181937",
+        "format": "scene.pack/4",
+        "version": "1.10.3",
+        "components": [
+          "apps",
+          "bars",
+          "desktop",
+          "finder",
+          "lock",
+          "terminal"
+        ],
+        "name": "天之算枢 · 罗斯凯利法 · 暮色快车",
+        "url": "https://github.com/Phyll1s0/scene-pack-themes/releases/download/collection-01/Roscaelifer.scenepack"
+      },
+      "alternatives": [
+        {
+          "file": "Roscaelifer-NoLock.scenepack",
+          "bytes": 23585483,
+          "sha256": "45c33bc1dd1370324597ba37bba1dbf0ed81f0198f0686945adb7725c8071e72",
+          "format": "scene.pack/4",
+          "version": "1.10.0",
+          "components": [
+            "apps",
+            "bars",
+            "desktop",
+            "finder",
+            "terminal"
+          ],
+          "name": "天之算枢 · 罗斯凯利法",
+          "url": "https://github.com/Phyll1s0/scene-pack-themes/releases/download/collection-01/Roscaelifer-NoLock.scenepack"
+        }
+      ]
+    },
+    {
+      "id": "tidal",
+      "title": "潮汐电台",
+      "collection": "原创",
+      "author": "Phyll1s0",
+      "summary": "湖上有一座灯塔，也有一间等你开播的小屋。",
+      "description": "桌面在白天和夜晚切换，访达与浏览器有各自的画面。看灯塔的锁屏和进场短片，或只选喜欢的组件。",
+      "alt": "湖岸的红白灯塔和电台小屋，远处是群山。",
+      "keywords": "tidal radio 灯塔 湖边 海边 海岛 电台 新标签页 Google",
+      "tags": [
+        "日夜两景",
+        "动态锁屏",
+        "解锁短片"
+      ],
+      "cover": "images/tidal/card.webp",
+      "phase": "day",
+      "phases": [
+        "day",
+        "night"
+      ],
+      "previews": [
+        "art",
+        "finder",
+        "google",
+        "lock",
+        "unlock"
+      ],
+      "featured": false,
+      "license": "MIT",
+      "download": {
+        "file": "Tidal-Radio.scenepack",
+        "bytes": 15105576,
+        "sha256": "2a28aebba3508346ca85d7bc381ab087301d357ac5ff7e68ae601de001616508",
+        "format": "scene.pack/3",
+        "version": "1.7.0",
+        "components": [
+          "apps",
+          "bars",
+          "chrome",
+          "desktop",
+          "entry",
+          "finder",
+          "items",
+          "lock",
+          "terminal"
+        ],
+        "name": "潮汐电台",
+        "url": "https://github.com/Phyll1s0/scene-pack-themes/releases/download/collection-01/Tidal-Radio.scenepack"
+      },
+      "alternatives": []
+    },
+    {
+      "id": "starport",
+      "title": "七号线 · 星港总站",
+      "collection": "原创",
+      "author": "ScenePack",
+      "summary": "走上复古站台，等开往星港的七号线进站。",
+      "description": "想体验 07 频道的界面，可以先试这套矢量海报风的站台。点时钟、行李箱和路牌，看看时间和菜单怎样变化。",
+      "alt": "复古色块构成的站台、时钟、行李箱与七号线。",
+      "keywords": "starport station 火车 站台 海报 复古 列车 轨道 07 频道",
+      "tags": [
+        "四时段",
+        "频道切入",
+        "不含视频"
+      ],
+      "cover": "images/starport/card.webp",
+      "phase": "dusk",
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "previews": [
+        "scene",
+        "menu",
+        "inventory",
+        "wheel",
+        "atlas"
+      ],
+      "featured": false,
+      "license": "MIT",
+      "download": {
+        "file": "Starport.scenepack",
+        "bytes": 10814403,
+        "sha256": "c684802c7d0f38e4b3ad2e8ffe505a1c89e6326e02702786392798170af3f4dc",
+        "format": "scene.pack/4",
+        "version": "1.10.0",
+        "components": [
+          "apps",
+          "bars",
+          "desktop",
+          "finder",
+          "terminal"
+        ],
+        "name": "七号线 · 星港总站",
+        "url": "https://github.com/Phyll1s0/scene-pack-themes/releases/download/collection-01/Starport.scenepack"
+      },
+      "alternatives": []
+    },
+    {
+      "id": "blockwild",
+      "title": "方野 · 远行者",
+      "collection": "原创",
+      "author": "ScenePack",
+      "summary": "一座方块小岛，一顶帐篷，和一片安静的海。",
+      "description": "想让桌面简单一点，试试这座小岛。应用图鉴、轮盘和地图保留在场景里，整套下载不到 70 KB。",
+      "alt": "像素小岛漂在海上，松林围着营地。",
+      "keywords": "blockwild wayfarer 方块 像素 露营 小岛 轻量 voxel",
+      "tags": [
+        "像素营地",
+        "日夜两景",
+        "不含视频"
+      ],
+      "cover": "images/blockwild/card.webp",
+      "phase": "day",
+      "phases": [
+        "day",
+        "night"
+      ],
+      "previews": [
+        "scene",
+        "menu",
+        "inventory",
+        "wheel",
+        "atlas"
+      ],
+      "featured": false,
+      "license": "MIT",
+      "download": {
+        "file": "Blockwild.scenepack",
+        "bytes": 69508,
+        "sha256": "6d229c71609d669bffbc2fa3d46ca2d084885d860de5dc99759f057d6925152d",
+        "format": "scene.pack/4",
+        "version": "1.0.0",
+        "components": [
+          "apps",
+          "bars",
+          "chrome",
+          "desktop",
+          "finder",
+          "items",
+          "terminal"
+        ],
+        "name": "Blockwild · Wayfarer V4",
+        "url": "https://github.com/Phyll1s0/scene-pack-themes/releases/download/collection-01/Blockwild.scenepack"
+      },
+      "alternatives": []
+    }
+  ]
+}
