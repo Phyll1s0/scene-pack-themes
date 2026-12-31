@@ -150,7 +150,7 @@ h1 { font-size:clamp(30px,3.2vw,46px); line-height:1.27; letter-spacing:-.015em;
 .screen-tools .phase-group button[aria-pressed=true] { box-shadow:0 1px 3px #13192e22 }
 .screen-tools>button { gap:6px; color:var(--muted); font-size:14px; font-weight:550; min-height:40px; padding:0 4px }
 .screen-tools>button .ic { width:17px; height:17px }
-.video-tag,.hint { color:var(--muted); font-size:14px; line-height:1.7 }
+.video-tag,.hint { text-wrap:pretty; color:var(--muted); font-size:14px; line-height:1.7 }
 .hint { min-height:24px; margin-top:-3px }
 .screen-tools .shrink { display:none }
 #lightbox { position:fixed; inset:0; width:100%; max-width:100vw; height:100%; max-height:none; padding:18px; background:#11151afc; border:0; color:#fff; margin:0 }
@@ -165,6 +165,7 @@ body:has(#lightbox[open]) { overflow:hidden }
 .facts { font-size:15px }
 .facts h2 { font-size:20px; font-weight:670; padding:3px 0 12px }
 .facts p { line-height:1.78; color:#49576a; text-wrap:pretty }
+.facts .fine a {white-space:nowrap}
 .roles { display:grid; grid-template-columns:1fr 1fr; row-gap:12px; padding:20px 0; font-size:14px }
 .roles li { gap:7px; font-weight:530 }
 .roles .ic { width:16px; height:16px; stroke-width:2.45; color:#236754 }
@@ -179,6 +180,10 @@ body:has(#lightbox[open]) { overflow:hidden }
 .digest code { font-family:ui-monospace,monospace; font-size:12px; padding:12px; border-radius:7px; background:#eef2f6; user-select:all }
 .digest button { display:inline-flex; align-items:center; gap:6px; width:fit-content; font-weight:530; color:var(--blue) }
 .digest button .ic { width:14px; height:14px }
+.lock-guide {display:inline-block; margin-top:15px; font-size:14px; font-weight:540; color:var(--blue); text-decoration:underline; text-underline-offset:4px}
+.guide-body #lock {scroll-margin-top:16px; border:1px solid #cbd9ed; border-radius:16px; background:#f1f5fc; padding:22px}
+.guide-body #lock p:last-child {margin-bottom:0}
+.guide-body #lock a {margin-top:8px}
 .facts p.fine { font-size:13px; margin-top:14px; color:#626d7d }
 .fine a,.first-time a,.guide-body .guide-link,.alt-download { color:var(--blue) }
 .alt-download { margin-bottom:20px; gap:7px; font-size:14px; font-weight:560; width:fit-content }
@@ -227,7 +232,7 @@ body:has(#lightbox[open]) { overflow:hidden }
  .slide { min-height:370px }
  .feature-copy { max-width:56% }
  .feature-copy h2 { font-size:37px }
- .feature-copy p { max-width:20em }
+ .feature-copy p { max-width:20em; text-wrap:balance }
  .hero-tools { right:24px; bottom:24px }
  .toolbar { gap:14px }
  .filters {gap:3px}
@@ -247,9 +252,9 @@ body:has(#lightbox[open]) { overflow:hidden }
  .mast .source span,.mast nav .guide-link .ic{ display:none }
  .feature { border-radius:17px; --inside:25px }
  .slide { min-height:370px; padding-bottom:72px }
- .slide::after { background:linear-gradient(90deg,var(--tone) 13%, transparent 93%),linear-gradient(0deg,#08163070,transparent 55%) }
- .panorama { width:91%; object-position:38% 68% }
- .feature-copy {max-width:78%}
+ .slide::after { background:linear-gradient(90deg,var(--tone) 25%, transparent 79%),linear-gradient(0deg,#08163070,transparent 55%) }
+ .panorama { width:75%; object-position:38% 68% }
+ .feature-copy {max-width:67%}
  .feature-copy .actions { margin-top:19px }
  .feature-copy h2 {margin-top:13px}
  .toolbar { flex-wrap:wrap; margin-bottom:16px; row-gap:16px }

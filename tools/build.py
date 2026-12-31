@@ -192,7 +192,8 @@ def detail(t, all_themes):
     img=f'../images/{key}/{first}.webp'
     i=all_themes.index(t)
     others=[all_themes[(i+j)%len(all_themes)] for j in range(1,min(4,len(all_themes)))]
-    hint='点击画面里的菜单、地图或轮盘试试。预览使用示例应用。' if maps else '切到夜晚，看看桌面和访达的变化。'
+    hint='点画面试试菜单和地图。应用仅作示例。' if maps else '切到夜晚，看看桌面和访达的变化。'
+    tip='<a class="lock-guide" href="../guide/#lock">首次启用动态锁屏</a>' if 'lock' in views else ''
     note=t['license'] if t['license']!='MIT' else '这套主题采用 MIT 许可。'
     data={'slug':key,'phase':phase,'phases':t['phases'],'modes':views,'controls':maps,
           'labels':labels,'time':PHASES,'caption':hint,
@@ -237,7 +238,7 @@ def detail(t, all_themes):
     <div><dt>文件格式</dt><dd>.scenepack · v{e(pkg['format'].split('/')[-1])}</dd></div>
     <div><dt>建议使用</dt><dd>景匣 1.10.3+ · macOS</dd></div>
    </dl>
-   <details><summary>文件与校验值</summary>{footnotes}</details>
+   <details><summary>文件与校验值</summary>{footnotes}</details>{tip}
    <p class="fine">{e(note)} <a href="{REPO}/blob/main/NOTICE.md">素材说明</a></p>
  </aside>
 </div>
@@ -263,8 +264,11 @@ def guide():
  <section><h2>03　打开下载的文件</h2>
  <p>点「下载主题」会从 GitHub Releases 下载单个 <code>.scenepack</code> 文件。无需解压。双击文件或将它拖进景匣，在预览里确认哪些项目要改变，点「一键启用」。只想以后再用就点「只收藏」。</p>
  <p>不想换锁屏或开门时，在导入前取消对应勾选。文件外观需要自己指定目标，Chrome 等应用第一次连接可能需要单独确认。应用配色只对已接入的软件生效。</p></section>
+ <section id="lock"><h2>第一次启用动态锁屏</h2>
+ <p>在 macOS 27 上，景匣会同时更新当前账户的系统墙纸。原本的空闲计时和系统验证会保留。如果预览提示系统尚未载入墙纸，先打开一次「系统设置 → 墙纸」，等系统画面出现后再回到景匣打开主题包。</p>
+ <p>可以先取消「动态锁屏」再启用其他项目。其他系统版本请以导入预览给出的支持情况为准。<a class="guide-link" href="../fontaine/?view=lock">看石桥锁屏预览 {I('arrow')}</a></p></section>
  <section><h2>04　切换和恢复</h2>
- <p>从景匣主题库启用另一套主题。在景匣首页点「恢复原貌」可以停用主题效果并保留收藏。动态锁屏受系统版本影响，解锁动画在 macOS 验证通过之后播放。主题不会接管密码和 Touch ID。</p>
+ <p>从景匣主题库启用另一套主题。在景匣首页点「恢复原貌」可以停用主题效果并保留收藏。解锁动画在 macOS 验证通过之后播放。主题不会接管密码和 Touch ID。</p>
  <a href="../#themes" class="button dark">回到主题库 {I('arrow')}</a></section>
  <section><h2>把自己的作品放进主题馆</h2>
  <p>在景匣里另存主题，确认没有私人信息，并准备一张预览图。用 GitHub 提交作品链接、署名、素材来源和使用范围。核对后再上架。</p>
